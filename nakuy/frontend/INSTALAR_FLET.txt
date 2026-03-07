@@ -1,0 +1,92 @@
+# ══════════════════════════════════════════════════════════════════
+#  NakuySystem — Comandos de instalación de Flet
+#  Copia y pega en tu terminal (CMD o PowerShell en Windows)
+# ══════════════════════════════════════════════════════════════════
+
+# ── PASO 0: Ver qué versión tienes ahora ──────────────────────────
+pip show flet
+
+
+# ══════════════════════════════════════════════════════════════════
+#  OPCIÓN A — Instalar la versión RECOMENDADA para NakuySystem
+#  (0.24.x — la más estable y compatible con este código)
+# ══════════════════════════════════════════════════════════════════
+pip install "flet==0.24.1"
+
+
+# ══════════════════════════════════════════════════════════════════
+#  OPCIÓN B — Instalar la versión más nueva disponible
+# ══════════════════════════════════════════════════════════════════
+pip install --upgrade flet
+
+
+# ══════════════════════════════════════════════════════════════════
+#  OPCIÓN C — Instalar versiones específicas (para probar)
+# ══════════════════════════════════════════════════════════════════
+pip install "flet==0.21.2"
+pip install "flet==0.22.0"
+pip install "flet==0.23.2"
+pip install "flet==0.24.1"
+
+
+# ══════════════════════════════════════════════════════════════════
+#  OPCIÓN D — Si tienes problemas de permisos (Windows)
+# ══════════════════════════════════════════════════════════════════
+pip install "flet==0.24.1" --user
+
+
+# ══════════════════════════════════════════════════════════════════
+#  OPCIÓN E — Si usas un entorno virtual (recomendado)
+# ══════════════════════════════════════════════════════════════════
+
+# Crear entorno virtual dentro de la carpeta frontend/
+cd frontend
+python -m venv venv
+
+# Activar en Windows:
+venv\Scripts\activate
+
+# Activar en Mac/Linux:
+# source venv/bin/activate
+
+# Instalar dentro del entorno:
+pip install "flet==0.24.1"
+pip install requests
+
+# Ejecutar la app dentro del entorno:
+python main.py
+
+# Para salir del entorno virtual:
+deactivate
+
+
+# ══════════════════════════════════════════════════════════════════
+#  VERIFICAR que todo está bien
+# ══════════════════════════════════════════════════════════════════
+python -c "import flet as ft; print('Flet', ft.__version__, '✓')"
+python -c "import requests; print('requests OK ✓')"
+
+
+# ══════════════════════════════════════════════════════════════════
+#  EJECUTAR LA APP
+# ══════════════════════════════════════════════════════════════════
+cd frontend
+python main.py
+
+
+# ══════════════════════════════════════════════════════════════════
+#  TABLA DE COMPATIBILIDAD
+#  (el código de NakuySystem funciona con todas estas versiones)
+# ══════════════════════════════════════════════════════════════════
+#
+#  Versión Flet   | Estado          | Notas
+#  ─────────────────────────────────────────────────────────────
+#  0.10.x         | ✅ Compatible   | page.window_width (viejo)
+#  0.21.x         | ✅ Compatible   | page.window.width (nuevo)
+#  0.22.x         | ✅ Compatible   |
+#  0.23.x         | ✅ Compatible   |
+#  0.24.1         | ✅ RECOMENDADA  | La más estable
+#  0.25+          | ✅ Compatible   | Más nueva
+#
+#  El código detecta automáticamente la versión y ajusta.
+# ══════════════════════════════════════════════════════════════════

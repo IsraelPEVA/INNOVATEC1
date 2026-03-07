@@ -1,0 +1,14 @@
+[Unit]
+Description=Nakuy IoT Backend
+After=network.target
+
+[Service]
+User=www-data
+WorkingDirectory=/opt/nakuy
+ExecStart=/opt/nakuy/backend
+Restart=always
+
+Environment=RUST_LOG=info
+
+[Install]
+WantedBy=multi-user.target

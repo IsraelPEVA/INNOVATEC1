@@ -1,0 +1,28 @@
+version: "3.9"
+
+services:
+
+  backend:
+    build:
+      context: ..
+      dockerfile: deployment/Dockerfile
+    container_name: nakuy_backend
+    ports:
+      - "8080:8080"
+    volumes:
+      - nakuy_db:/app
+    restart: always
+
+  nginx:
+    image: nginx:latest
+    container_name: nakuy_nginx
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf
+    depends_on:
+      - backend
+    restart: always
+
+volumes:
+  nakuy_db:
